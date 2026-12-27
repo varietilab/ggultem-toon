@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>꿀템툰 (@ggultem_toon) 좌표 모음</title>
+<meta name="description" content="생활꿀템 4컷만화 꿀템툰(@ggultem_toon)의 회차별 상품 링크를 한곳에서 모아 보세요. 회차 번호·상품명 검색과 카테고리별 필터를 지원합니다.">
+<meta name="theme-color" content="#fff7ed">
+<meta property="og:title" content="꿀템툰 (@ggultem_toon) 좌표 모음">
+<meta property="og:description" content="생활꿀템 4컷만화 꿀템툰의 회차별 상품 링크를 한곳에서. 검색·카테고리 필터로 빠르게 찾아보세요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍯</text></svg>">
+<style>
+  :root {
+    --bg: #fff7ed;
+    --bg2: #f8fafc;
+    --card: #ffffff;
+    --ink: #1c1917;
+    --ink2: #57534e;
+    --ink3: #a8a29e;
+    --line: #f1e6d8;
+    --brand: #ea580c;
+    --brand-soft: #ffedd5;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(28, 25, 23, .05), 0 6px 18px rgba(28, 25, 23, .06);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 220px, var(--bg2) 560px, var(--bg2) 100%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- Header ---------- */
+  header.hero { padding: 20px 0 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 28px;
+    background: radial-gradient(circle at 30% 25%, #fde68a, #fbbf24 55%, #f59e0b);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, .35), inset 0 0 0 2px rgba(255,255,255,.6);
+  }
+  .handle { font-size: 13px; font-weight: 700; color: var(--brand); letter-spacing: .01em; }
+  h1 { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 800; letter-spacing: -.02em; }
+  .tagline { margin: 10px 0 0; font-size: 14px; color: var(--ink2); }
+
+  .notice {
+    margin-top: 12px; padding: 11px 13px;
+    background: #fffbeb; border: 1px solid #fcd34d; border-radius: 14px;
+    display: flex; gap: 9px; align-items: flex-start;
+    box-shadow: 0 1px 2px rgba(180, 83, 9, .06);
+  }
+  .notice-tag {
+    flex: 0 0 auto; margin-top: 1px;
+    background: #b45309; color: #fff; font-size: 11px; font-weight: 800;
+    padding: 2px 7px; border-radius: 6px; letter-spacing: .02em;
+  }
+  .notice p { margin: 0; font-size: 13px; line-height: 1.45; font-weight: 600; color: #78350f; }
+
+  .channels { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .channel {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 11px 6px; border-radius: 14px; font-size: 13.5px; font-weight: 700;
+    background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(28,25,23,.04);
+    transition: transform .08s ease, box-shadow .15s ease;
+  }
+  .channel:active { transform: scale(.97); }
+  .channel .ico { font-size: 15px; line-height: 1; }
+  .channel.threads:hover { border-color: #c7c7c7; }
+  .channel.instagram:hover { border-color: #f9a8d4; }
+  .channel.youtube:hover { border-color: #fca5a5; }
+
+  /* ---------- Search & filters ---------- */
+  main { padding-bottom: 8px; }
+  .tools { position: sticky; top: 0; z-index: 5; margin: 0 -16px; padding: 10px 16px 8px; background: rgba(248, 250, 252, .92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid rgba(241, 230, 216, .7); }
+  .search-box { position: relative; }
+  .search-box .mag { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; opacity: .55; pointer-events: none; }
+  #q {
+    width: 100%; height: 46px; padding: 0 40px 0 38px;
+    border-radius: 14px; border: 1.5px solid var(--line); background: #fff;
+    font-size: 16px; color: var(--ink); outline: none;
+    box-shadow: 0 1px 2px rgba(28,25,23,.04);
+    -webkit-appearance: none; appearance: none;
+  }
+  #q::placeholder { color: var(--ink3); }
+  #q:focus { border-color: #fdba74; box-shadow: 0 0 0 3px rgba(253, 186, 116, .3); }
+  #q::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  .clear-btn {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    width: 30px; height: 30px; border: 0; border-radius: 50%; background: #f5f5f4;
+    color: var(--ink2); font-size: 15px; cursor: pointer; display: none; line-height: 1;
+  }
+  .clear-btn.show { display: block; }
+
+  .chips { display: flex; gap: 7px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; padding: 7px 12px; border-radius: 999px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink2);
+    font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    transition: background .12s, color .12s, border-color .12s;
+  }
+  .chip .n { font-weight: 600; opacity: .6; margin-left: 2px; font-size: 12px; }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip[aria-pressed="true"] .n { opacity: .75; }
+
+  .count-row { display: flex; justify-content: space-between; align-items: center; margin: 12px 2px 8px; font-size: 12.5px; color: var(--ink2); }
+  .count-row strong { color: var(--ink); }
+  .reset { border: 0; background: none; color: var(--brand); font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 4px 2px; display: none; }
+  .reset.show { display: inline; }
+
+  /* ---------- Episode cards ---------- */
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px; box-shadow: var(--shadow);
+  }
+  .card-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .ep-badge {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 8px;
+    background: var(--ink); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .cat-badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px;
+    background: var(--c-soft); color: var(--c-ink); font-size: 12px; font-weight: 700;
+  }
+  .date { margin-left: auto; font-size: 12px; color: var(--ink3); font-variant-numeric: tabular-nums; }
+
+  .card-main { display: flex; align-items: flex-start; gap: 12px; margin-top: 10px; }
+  .thumb {
+    flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px;
+    display: grid; place-items: center; font-size: 25px;
+    background: var(--c-soft);
+  }
+  .name { margin: 3px 0 0; font-size: 16.5px; line-height: 1.4; font-weight: 800; letter-spacing: -.01em; }
+
+  .cta {
+    margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    height: 48px; border-radius: 14px;
+    background: var(--brand); color: #fff; font-size: 15.5px; font-weight: 800; letter-spacing: .01em;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, .28);
+    transition: transform .08s ease, background .12s ease;
+  }
+  .cta:active { transform: scale(.985); background: #c2410c; }
+  .cta .arrow { font-size: 16px; }
+
+  .sub-links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .sub-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 10px; border-radius: 999px; background: #fafaf9; border: 1px solid #ede9e3;
+    font-size: 12px; font-weight: 700; color: var(--ink2);
+  }
+  .sub-link:active { background: #f5f5f4; }
+
+  .empty { text-align: center; padding: 46px 16px; color: var(--ink2); }
+  .empty .big { font-size: 34px; display: block; margin-bottom: 8px; }
+  .empty p { margin: 0; font-size: 14px; }
+  .loading { text-align: center; padding: 48px 16px; color: var(--ink3); font-size: 14px; }
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: 26px; padding: 22px 0 34px; border-top: 1px solid var(--line); background: #fffdf9; }
+  footer .foot-note { margin: 0 0 10px; font-size: 12.5px; line-height: 1.6; color: var(--ink2); }
+  footer .foot-notice {
+    margin: 14px 0 0; padding: 11px 13px; border-radius: 12px;
+    background: #fffbeb; border: 1px solid #fde68a;
+    font-size: 12.5px; line-height: 1.55; font-weight: 700; color: #78350f;
+  }
+  footer .foot-bottom { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ink3); }
+  footer .foot-links { display: flex; gap: 12px; }
+  footer .foot-links a { color: var(--ink2); font-weight: 700; }
+
+  @media (min-width: 560px) {
+    h1 { font-size: 28px; }
+    .card { padding: 16px 18px; }
+    .cta { height: 50px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="avatar" aria-hidden="true">🍯</div>
+      <div>
+        <div class="handle">@ggultem_toon</div>
+        <h1>꿀템툰 좌표 모음</h1>
+      </div>
+    </div>
+    <p class="tagline">생활꿀템 4컷만화 · 회차별 상품 링크를 한곳에서</p>
+
+    <div class="notice" role="note" aria-label="쿠팡 파트너스 대가성 고지">
+      <span class="notice-tag">광고</span>
+      <p>이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+
+    <nav class="channels" aria-label="채널 바로가기">
+      <a class="channel threads" href="https://www.threads.com/@ggultem_toon" target="_blank" rel="nofollow sponsored noopener noreferrer"><span class="ico" aria-hidden="true">🧵</span>Threads</a>
+      <a class="channel instagram" href="https://www.instagram.com/ggultem_toon/" target="_blank" rel="nofollow sponsored noopener noreferrer"><span class="ico" aria-hidden="true">📸</span>Instagram</a>
+      <a class="channel youtube" href="https://www.youtube.com/@ggultem_toon" target="_blank" rel="nofollow sponsored noopener noreferrer"><span class="ico" aria-hidden="true">▶️</span>YouTube</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="tools">
+      <div class="search-box">
+        <span class="mag" aria-hidden="true">🔍</span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+               placeholder="상품명 또는 회차 번호 검색 (예: 오일병, 22)" aria-label="상품명 또는 회차 번호 검색">
+        <button class="clear-btn" id="clearBtn" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+    </div>
+
+    <div class="count-row">
+      <span id="count" aria-live="polite">불러오는 중…</span>
+      <button class="reset" id="resetBtn" type="button">필터 초기화</button>
+    </div>
+
+    <ul class="list" id="list"></ul>
+    <div class="loading" id="loading">좌표를 불러오고 있어요…</div>
+    <div class="empty" id="empty" hidden>
+      <span class="big" aria-hidden="true">🔎</span>
+      <p>조건에 맞는 회차가 없어요.<br>검색어를 바꾸거나 필터를 초기화해 보세요.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-note">상품의 가격·재고·배송 조건은 판매처 사정에 따라 수시로 변동될 수 있습니다. 최신 가격과 옵션은 쿠팡 상품 페이지에서 확인해 주세요.</p>
+    <p class="foot-note">회차별 만화와 영상은 Threads · Instagram · YouTube <strong>@ggultem_toon</strong>에서 볼 수 있어요.</p>
+    <p class="foot-notice">이 페이지의 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <div class="foot-bottom">
+      <span>© 2026 꿀템툰 (@ggultem_toon)</span>
+      <div class="foot-links">
+        <a href="https://www.threads.com/@ggultem_toon" target="_blank" rel="nofollow sponsored noopener noreferrer">Threads</a>
+        <a href="https://www.instagram.com/ggultem_toon/" target="_blank" rel="nofollow sponsored noopener noreferrer">Instagram</a>
+        <a href="https://www.youtube.com/@ggultem_toon" target="_blank" rel="nofollow sponsored noopener noreferrer">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var CATEGORIES = {
+    all:     { label: '전체',       emoji: '🗂️', soft: '#f5f5f4', ink: '#44403c' },
+    kitchen: { label: '주방·조리',  emoji: '🍳', soft: '#ffedd5', ink: '#c2410c' },
+    clean:   { label: '청소·욕실',  emoji: '🫧', soft: '#ccfbf1', ink: '#0f766e' },
+    storage: { label: '수납·정리',  emoji: '📦', soft: '#e0e7ff', ink: '#4338ca' },
+    beauty:  { label: '뷰티·의류',  emoji: '👗', soft: '#fce7f3', ink: '#be185d' },
+    digital: { label: '디지털·책상', emoji: '💻', soft: '#dbeafe', ink: '#1d4ed8' },
+    season:  { label: '계절·방한',  emoji: '🧣', soft: '#e0f2fe', ink: '#0369a1' }
+  };
+  var CAT_ORDER = ['all', 'kitchen', 'clean', 'storage', 'beauty', 'digital', 'season'];
+
+  var state = { episodes: [], q: '', cat: 'all' };
+
+  var listEl = document.getElementById('list');
+  var chipsEl = document.getElementById('chips');
+  var countEl = document.getElementById('count');
+  var emptyEl = document.getElementById('empty');
+  var loadingEl = document.getElementById('loading');
+  var qEl = document.getElementById('q');
+  var clearBtn = document.getElementById('clearBtn');
+  var resetBtn = document.getElementById('resetBtn');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtDate(d) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || '');
+    return m ? (parseInt(m[2], 10) + '.' + parseInt(m[3], 10)) : '';
+  }
+  function norm(s) {
+    return String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function matches(ep) {
+    if (state.cat !== 'all' && ep.category !== state.cat) return false;
+    var q = norm(state.q);
+    if (!q) return true;
+    var cat = CATEGORIES[ep.category] || { label: '' };
+    // "22편" / "ep22" / "22" → 회차 번호 검색
+    var numQ = q.replace(/^ep\.?\s*/, '').replace(/편$/, '').trim();
+    if (/^\d+$/.test(numQ) && parseInt(numQ, 10) === ep.ep) return true;
+    var hay = [ep.name, 'ep ' + ep.ep, ep.ep + '편', ep.ep + '화', cat.label, cat.emoji, ep.emoji].join(' ').toLowerCase();
+    // 여러 단어 검색은 모두 포함해야 함
+    return q.split(' ').every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+
+  function cardHtml(ep) {
+    var cat = CATEGORIES[ep.category] || CATEGORIES.all;
+    var subs = [];
+    if (ep.threads)   subs.push('<a class="sub-link" href="' + esc(ep.threads) + '" target="_blank" rel="nofollow sponsored noopener noreferrer">🧵 스레드</a>');
+    if (ep.instagram) subs.push('<a class="sub-link" href="' + esc(ep.instagram) + '" target="_blank" rel="nofollow sponsored noopener noreferrer">📸 인스타</a>');
+    if (ep.youtube)   subs.push('<a class="sub-link" href="' + esc(ep.youtube) + '" target="_blank" rel="nofollow sponsored noopener noreferrer">▶️ 유튜브</a>');
+    return '' +
+      '<li class="card" style="--c-soft:' + cat.soft + ';--c-ink:' + cat.ink + '">' +
+        '<div class="card-top">' +
+          '<span class="ep-badge">EP.' + ep.ep + '</span>' +
+          '<span class="cat-badge">' + cat.emoji + ' ' + esc(cat.label) + '</span>' +
+          '<span class="date">' + esc(fmtDate(ep.date)) + '</span>' +
+        '</div>' +
+        '<div class="card-main">' +
+          '<div class="thumb" aria-hidden="true">' + esc(ep.emoji || cat.emoji) + '</div>' +
+          '<h3 class="name">' + esc(ep.name) + '</h3>' +
+        '</div>' +
+        '<a class="cta" href="' + esc(ep.coupang) + '" target="_blank" rel="nofollow sponsored noopener noreferrer">쿠팡에서 보기 <span class="arrow" aria-hidden="true">→</span></a>' +
+        (subs.length ? '<div class="sub-links">' + subs.join('') + '</div>' : '') +
+      '</li>';
+  }
+
+  function renderChips() {
+    var counts = { all: state.episodes.length };
+    state.episodes.forEach(function (ep) { counts[ep.category] = (counts[ep.category] || 0) + 1; });
+    chipsEl.innerHTML = CAT_ORDER.map(function (k) {
+      var c = CATEGORIES[k];
+      var n = counts[k] || 0;
+      return '<button class="chip" type="button" data-cat="' + k + '" aria-pressed="' + (state.cat === k) + '">' +
+        c.emoji + ' ' + esc(c.label) + '<span class="n">' + n + '</span></button>';
+    }).join('');
+  }
+
+  function render() {
+    var out = state.episodes.filter(matches);
+    listEl.innerHTML = out.map(cardHtml).join('');
+    emptyEl.hidden = out.length !== 0;
+    var total = state.episodes.length;
+    countEl.innerHTML = '전체 <strong>' + total + '편</strong> 중 <strong>' + out.length + '편</strong> 표시';
+    var dirty = state.q.trim() !== '' || state.cat !== 'all';
+    resetBtn.classList.toggle('show', dirty);
+    clearBtn.classList.toggle('show', state.q !== '');
+  }
+
+  chipsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    state.cat = b.getAttribute('data-cat');
+    renderChips();
+    render();
+  });
+  qEl.addEventListener('input', function () {
+    state.q = qEl.value;
+    render();
+  });
+  clearBtn.addEventListener('click', function () {
+    state.q = '';
+    qEl.value = '';
+    render();
+    qEl.focus();
+  });
+  resetBtn.addEventListener('click', function () {
+    state.q = '';
+    qEl.value = '';
+    state.cat = 'all';
+    renderChips();
+    render();
+  });
+
+  fetch('episodes.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      var arr = Array.isArray(data) ? data : (data.episodes || []);
+      arr = arr.slice().sort(function (a, b) { return b.ep - a.ep; });
+      state.episodes = arr;
+      loadingEl.hidden = true;
+      renderChips();
+      render();
+    })
+    .catch(function (err) {
+      loadingEl.textContent = '좌표 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.';
+      countEl.textContent = '';
+      console.error(err);
+    });
+})();
+</script>
+</body>
+</html>
