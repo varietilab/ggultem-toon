@@ -301,9 +301,9 @@
     var q = norm(state.q);
     if (!q) return true;
     var cat = CATEGORIES[ep.category] || { label: '' };
-    // "22편" / "ep22" / "22" → 회차 번호 검색
-    var numQ = q.replace(/^ep\.?\s*/, '').replace(/편$/, '').trim();
-    if (/^\d+$/.test(numQ) && parseInt(numQ, 10) === ep.ep) return true;
+    // "22편" / "22화" / "ep22" / "22" → 정확한 회차 번호만 반환
+    var numQ = q.replace(/^ep\.?\s*/, '').replace(/[편화]$/, '').trim();
+    if (/^\d+$/.test(numQ)) return Number(numQ) === ep.ep;
     var hay = [ep.name, 'ep ' + ep.ep, ep.ep + '편', ep.ep + '화', cat.label, cat.emoji, ep.emoji].join(' ').toLowerCase();
     // 여러 단어 검색은 모두 포함해야 함
     return q.split(' ').every(function (w) { return hay.indexOf(w) !== -1; });
